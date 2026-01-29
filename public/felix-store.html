@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felix Store | Beyond Performance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #030508;
+  --card-bg: rgba(15, 20, 35, 0.7);
+  --primary: #00f2ff;
+  --secondary: #7d2ae8;
+  --accent: #ff007a;
+  --text: #ffffff;
+  --muted: #8a8aa3;
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(3, 5, 8, 0.8);
+  backdrop-filter: blur(15px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--glass);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; opacity: 0.7; }
+.nav-links a:hover { opacity: 1; color: var(--primary); }
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(125, 42, 232, 0.15) 0%, transparent 70%);
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  font-weight: 900;
+  margin-bottom: 20px;
+  background: linear-gradient(to bottom, #fff 30%, var(--muted));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.hero-btns { display: flex; gap: 20px; }
+
+/* Buttons */
+.btn {
+  padding: 16px 35px;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.4s;
+  border: none;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #000;
+  box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(0, 242, 255, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 1px solid var(--glass);
+}
+
+.btn-outline:hover { background: var(--glass); }
+
+/* Features Section */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 100px 5%;
+  background: rgba(255,255,255,0.02);
+}
+
+.feat-item { text-align: center; padding: 20px; }
+.feat-item h3 { margin-bottom: 10px; color: var(--primary); }
+.feat-item p { color: var(--muted); font-size: 0.9rem; }
+
+/* Products Grid */
+.section-title {
+  padding: 100px 5% 40px;
+  text-align: center;
+}
+
+.section-title h2 { font-size: 3rem; font-weight: 900; }
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 0 5% 100px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass);
+  border-radius: 30px;
+  padding: 40px;
+  position: relative;
+  transition: 0.4s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--secondary);
+  background: rgba(20, 25, 45, 0.9);
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--accent);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+.card ul { list-style: none; margin-bottom: 30px; flex-grow: 1; }
+.card li { color: var(--muted); margin-bottom: 10px; font-size: 0.9rem; }
+.card .price { font-size: 2rem; font-weight: 900; margin-bottom: 20px; }
+
+/* Checkout */
+.checkout-wrapper {
+  padding: 100px 5%;
+  display: flex;
+  justify-content: center;
+}
+
+.checkout-card {
+  background: linear-gradient(145deg, #0f1423, #05070a);
+  padding: 50px;
+  border-radius: 40px;
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid var(--glass);
+}
+
+input {
+  width: 100%;
+  padding: 18px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--glass);
+  border-radius: 15px;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+footer {
+  padding: 50px;
+  text-align: center;
+  border-top: 1px solid var(--glass);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1, .hero p, .hero-btns { animation: fadeInUp 1s both; }
+.hero p { animation-delay: 0.2s; }
+.hero-btns { animation-delay: 0.4s; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">FELIX STORE</div>
+  <ul class="nav-links">
+    <li><a href="#produtos">PRODUTOS</a></li>
+    <li><a href="#especificacoes">DIFERENCIAIS</a></li>
+    <li><a href="#checkout">SUPORTE</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <p>PREMIUM HARDWARE EXPERIENCE</p>
+  <h1>Eleve o seu Jogo <br>ao Próximo Nível.</h1>
+  <p>A Felix Store oferece máquinas forjadas para o desempenho extremo, design minimalista e tecnologia de última geração.</p>
+  <div class="hero-btns">
+    <a href="#produtos" class="btn btn-primary">Ver Catálogo</a>
+    <a href="#checkout" class="btn btn-outline">Monte o Seu</a>
+  </div>
+</header>
+
+<section class="features" id="especificacoes">
+  <div class="feat-item">
+    <h3>🚀 Entrega Flash</h3>
+    <p>Receba seu setup montado e testado em tempo recorde.</p>
+  </div>
+  <div class="feat-item">
+    <h3>🛡️ 3 Anos de Garantia</h3>
+    <p>Segurança total em todos os componentes de hardware.</p>
+  </div>
+  <div class="feat-item">
+    <h3>🎧 Suporte VIP</h3>
+    <p>Especialistas prontos para te ajudar 24 horas por dia.</p>
+  </div>
+</section>
+
+<div class="section-title" id="produtos">
+  <h2>A Forja de Elite</h2>
+</div>
+
+<section class="catalogo">
+  <!-- Card 1 -->
+  <div class="card">
+    <div class="badge">POPULAR</div>
+    <h3>Felix Ghost v1</h3>
+    <ul>
+      <li>📍 RTX 4060 Ti</li>
+      <li>📍 Core i5-13400F</li>
+      <li>📍 16GB RAM RGB</li>
+      <li>📍 1TB SSD NVMe</li>
+    </ul>
+    <div class="price">R$ 5.899</div>
+    <button class="btn btn-primary" onclick="buy('Felix Ghost v1', 'R$ 5.899')">Comprar Agora</button>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card" style="border-color: var(--secondary);">
+    <div class="badge" style="background: var(--secondary);">MAIS VENDIDO</div>
+    <h3>Felix Phantom Pro</h3>
+    <ul>
+      <li>📍 RTX 4070 Super</li>
+      <li>📍 Ryzen 7 7800X3D</li>
+      <li>📍 32GB DDR5 6000Mhz</li>
+      <li>📍 Liquid Cooling 360mm</li>
+    </ul>
+    <div class="price">R$ 9.200</div>
+    <button class="btn btn-primary" style="background: var(--secondary); color: #fff;" onclick="buy('Felix Phantom Pro', 'R$ 9.200')">Comprar Agora</button>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card">
+    <h3>Felix Minimalist</h3>
+    <ul>
+      <li>📍 RTX 4060</li>
+      <li>📍 Core i5-12400</li>
+      <li>📍 16GB RAM</li>
+      <li>📍 Setup White Edition</li>
+    </ul>
+    <div class="price">R$ 4.500</div>
+    <button class="btn btn-primary" onclick="buy('Felix Minimalist', 'R$ 4.500')">Comprar Agora</button>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="card" style="border-color: var(--accent);">
+    <div class="badge" style="background: var(--accent);">ULTRA</div>
+    <h3>Felix GodMode</h3>
+    <ul>
+      <li>📍 RTX 4090 24GB</li>
+      <li>📍 Core i9-14900K</li>
+      <li>📍 64GB RAM DDR5</li>
+      <li>📍 4TB SSD Gen5</li>
+    </ul>
+    <div class="price">R$ 21.900</div>
+    <button class="btn btn-primary" style="background: var(--accent); color: #fff;" onclick="buy('Felix GodMode', 'R$ 21.900')">Comprar Agora</button>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="card">
+    <h3>Workstation Edit</h3>
+    <ul>
+      <li>📍 RTX A2000</li>
+      <li>📍 Ryzen 9 7950X</li>
+      <li>📍 64GB RAM</li>
+      <li>📍 Focado em Render 3D</li>
+    </ul>
+    <div class="price">R$ 13.400</div>
+    <button class="btn btn-primary" onclick="buy('Workstation Edit', 'R$ 13.400')">Comprar Agora</button>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="card">
+    <div class="badge" style="background: #22c55e;">ESTOQUE BAIXO</div>
+    <h3>Felix Entry-Level</h3>
+    <ul>
+      <li>📍 GTX 1650</li>
+      <li>📍 Core i3-12100</li>
+      <li>📍 8GB RAM</li>
+      <li>📍 Melhor Custo-Benefício</li>
+    </ul>
+    <div class="price">R$ 2.900</div>
+    <button class="btn btn-primary" onclick="buy('Felix Entry-Level', 'R$ 2.900')">Comprar Agora</button>
+  </div>
+</section>
+
+<section class="checkout-wrapper" id="checkout">
+  <div class="checkout-card">
+    <h2 style="margin-bottom: 10px;">Finalizar Aquisição</h2>
+    <p id="product-selected" style="margin-bottom: 30px; color: var(--primary); font-weight: bold;">Selecione uma máquina acima</p>
+
+    <input type="text" placeholder="Nome Completo">
+    <input type="email" placeholder="E-mail">
+    <input type="text" placeholder="Número do Cartão">
+    <div style="display: flex; gap: 10px;">
+      <input type="text" placeholder="Expiração">
+      <input type="text" placeholder="CVV">
+    </div>
+    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">Confirmar Pagamento</button>
+  </div>
+</section>
+
+<footer>
+  FELIX STORE &copy; 2026 • TODOS OS DIREITOS RESERVADOS • TECNOLOGIA PARA O AMANHÃ
+</footer>
+
+<script>
+  function buy(name, price) {
+    const display = document.getElementById('product-selected');
+    display.innerText = "VOCÊ ESTÁ ADQUIRINDO: " + name + " (" + price + ")";
+
+    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+
+    // Pequeno feedback visual
+    display.style.opacity = 0;
+    setTimeout(() => { display.style.opacity = 1; }, 200);
+  }
+</script>
+
+</body>
+</html>
